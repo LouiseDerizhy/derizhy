@@ -28,6 +28,7 @@ import viharaBuddhaLokaDeliserdang from "#lib/assets/image/vihara/vihara_buddha_
 import viharaBuddhaNaradaDeliSerdang from "#lib/assets/image/vihara/vihara_buddha_narada_deli_serdang.webp";
 import viharaDanaLakkhiSagaraMedan from "#lib/assets/image/vihara/vihara_dana_lakkhi_sagara_medan.webp";
 import viharaMahaDanaTebingtinggi from "#lib/assets/image/vihara/vihara_maha_dana_tebingtinggi.webp";
+import viharaMahaKassapaLangkat from "#lib/assets/image/vihara/vihara_maha_kassapa_langkat.webp";
 import viharaRatanaStupaAgungMedan from "#lib/assets/image/vihara/vihara_ratana_stupa_agung_medan.webp";
 import viharaSaddhavanaDairi from "#lib/assets/image/vihara/vihara_saddhavana_dairi.webp";
 import viharaSakyamuniBuddhaITBCDeliSerdang from "#lib/assets/image/vihara/vihara_sakyamuni_buddha_itbc_deli_serdang.webp";
@@ -73,4 +74,5 @@ export const imageRender = {
     mahapajapatiBuddhistCenter,
     viharaAvalokitesvaraPadangsidimpuan,
     viharaBuddhaNaradaDeliSerdang,
+    viharaMahaKassapaLangkat,
 };

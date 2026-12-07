@@ -16,6 +16,32 @@ export const buddhisSiteIntro: JournalData = {
 
 export const siteList: BuddhistSite[] = [
     {
+        id: "vihara-maha-kassapa-langkat",
+        link: "/journal/visited-buddhist-site/vihara-maha-kassapa-langkat",
+        description: "Visit to Vihara Maha Kassapa, Langkat, Indonesia",
+        title: "Vihara Maha Kassapa",
+        location: "Langkat, Indonesia",
+        locationLink: "https://maps.app.goo.gl/ABseSpuZVp6G75ax5",
+        pic: imageRender.viharaMahaKassapaLangkat,
+        time: "6th December 2026",
+        embedMap:
+            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.5145741222113!2d98.2980288106015!3d3.4673699510994282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3030c4a91df94595%3A0x8892dcedc541c4be!2sVihara%20Maha%20Kassapa!5e0!3m2!1sen!2sid!4v1796664144857!5m2!1sen!2sid",
+        story: [
+            "On December 6th, 2026, my friends and I visited **Vihara Maha Kassapa** in Langkat. The vihara is led by **Y.M. Bhikkhu Suppasanno, Thera**, and has a fairly spacious complex.",
+            "At the front, there is the main vihara building, while the back area is used for the kitchen and storage. Next to the vihara, there is also a small museum that keeps some of the belongings and historical items of the late **Y.M. Bhikkhu Jinadhammo, Mahathera**. Among the collections are his **relics**, robes, a knife, and even the kuti where he used to live.",
+            "One thing that really caught my attention was the number of small buildings scattered around the complex. These are individual rooms for people attending meditation retreats. The retreat rules here are quite strict, as participants are not allowed to talk throughout the retreat. That's why each participant gets their own small building, allowing them to maintain silence and focus on their practice without disturbing others.",
+            "nother interesting thing about this vihara is that much of its land is planted with oil palm trees. I was curious about why they had so many, so I asked Bhante Suppasanno about it.",
+            "It turns out that the oil palm plantation is actually one of the ways the vihara supports its own operating expenses. Since the vihara is located in a rather remote area, not many devotees visit regularly, and financial support from donors is also quite limited. The plantation helps provide an additional source of income to keep the vihara running.",
+            "I found this quite interesting. It shows that running a vihara, especially one in a remote location, requires more than just spiritual dedication. There also needs to be a practical way to sustain the place and its activities.",
+        ],
+        timeline: [
+            {
+                time: "6th December 2026",
+                event: "Vacation Trip",
+            },
+        ],
+    },
+    {
         id: "vihara-buddha-narada-deli-serdang",
         link: "/journal/visited-buddhist-site/vihara-buddha-narada-deli-serdang",
         description: "Visit to Vihara Buddha Narada, Deli Serdang, Indonesia",
@@ -499,6 +525,19 @@ export const siteList: BuddhistSite[] = [
 ];
 
 export const locationList: SiteLocation[] = [
+    {
+        id: "vihara-maha-kassapa-langkat",
+        title: "Vihara Maha Kassapa",
+        location: "Langkat, Indonesia",
+        date: "2026-12-06",
+        coordinates: {
+            latitude: 3.4673652868641005,
+            longitude: 98.30060959344316,
+        },
+        link: "/journal/visited-buddhist-site/vihara-maha-kassapa-langkat",
+        locationLink: "https://maps.app.goo.gl/VoKDMPqT5E7rCHS69",
+        pic: imageRender.viharaMahaKassapaLangkat,
+    },
     {
         id: "vihara-buddha-narada-deli-serdang",
         title: "Vihara Buddha Narada",
