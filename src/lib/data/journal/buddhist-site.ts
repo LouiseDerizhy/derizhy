@@ -16,6 +16,69 @@ export const buddhisSiteIntro: JournalData = {
 
 export const siteList: BuddhistSite[] = [
     {
+        id: "maha-vihara-sakya-buddha-gotama-binjai",
+        link: "/journal/visited-buddhist-site/maha-vihara-sakya-buddha-gotama-binjai",
+        description:
+            "Visit to Maha Vihara Sakya Buddha Gotama, Binjai, Indonesia",
+        title: "Maha Vihara Sakya Buddha Gotama",
+        location: "Binjai, Indonesia",
+        locationLink: "https://maps.app.goo.gl/KxM5BNxR34ijtEPc8",
+        pic: imageRender.mahaViharaSakyaBuddhaGotamaBinjai,
+        time: "13th December 2026",
+        embedMap:
+            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d967.1409484232591!2d98.45843526936181!3d3.605519399910194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3030d762c131ca99%3A0x87d724e7732f7801!2sSakya%20Buddha%20Gotama%20Buddhist%20Center!5e0!3m2!1sen!2sid!4v1797166757557!5m2!1sen!2sid",
+        story: [
+            "**Maha Vihara Sakya Buddha Gotama** is a new vihara currently under construction, located right across from **Sakya Buddha Gotama Buddhist Center (SBGBC)**. The Buddhist center itself occupies a single shophouse building, while the land across the street is being developed into a much larger vihara complex.",
+            "Besides the main vihara building, the new complex will also feature a small garden with a Bodhi tree and a fish pond, both of which are still under construction. Since the vihara isn't fully completed yet, most activities are still being held at the old building, SBGBC.",
+            "On 13th December 2026, my friends and I from **Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara** attended the inauguration ceremony of **Persaudaraan Muda-Mudi Sakya Buddha Gotama Buddhist Center (PMSBGBC)**.",
+            "This visit was actually quite unexpected. I was only able to attend because the person who was originally assigned to represent our organization suddenly became unavailable, so I had to step in at the last minute.",
+            "My previous visit to SBGBC was back in March 2024, during the **Musyawarah Daerah IX Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara**. Back then, the land across the street was still completely empty. The event was held in the hall next to SBGBC, while the empty lot was used to set up a large tent and stage for the occasion.",
+            "Coming back after almost three years and seeing how much the place has developed was quite interesting. What used to be an empty piece of land is now slowly turning into a new Buddhist complex. It'll be interesting to see how this place looks once everything is finally completed.",
+        ],
+        timeline: [
+            {
+                time: "13th December 2026",
+                event: "Inauguration of PMSBGBC",
+            },
+            {
+                time: "9th-11th March 2023",
+                event: "Musyawarah Daerah IX Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara",
+                link: "https://www.youtube.com/watch?v=r8HVnOGWZIE",
+            },
+        ],
+    },
+    {
+        id: "vihara-buddha-paduma-binjai",
+        link: "/journal/visited-buddhist-site/vihara-buddha-paduma-binjai",
+        description: "Visit to Vihara Buddha Paduma, Binjai, Indonesia",
+        title: "Vihara Buddha Paduma",
+        location: "Binjai, Indonesia",
+        locationLink: "https://maps.app.goo.gl/YDKg4JvyqpLC6qAA7",
+        pic: imageRender.viharaBuddhaPadumaBinjai,
+        time: "13th December 2026",
+        embedMap:
+            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.9043664207084!2d98.48956541060147!3d3.609355350136055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303129e453dfd4f7%3A0x28478dd07a6184ff!2sVihara%20Buddha%20PADUMA!5e0!3m2!1sen!2sid!4v1797164566100!5m2!1sen!2sid",
+        story: [
+            "**Vihara Buddha Paduma** is located right in the heart of Binjai. Whenever I travel from Medan, I usually take the train to Binjai and then simply walk to the vihara since it's not too far from the station. One thing that makes this vihara quite unique is its location right along the riverbank.",
+            "The building has several levels, each serving a different purpose. You can enter the vihara from the first floor, but there's also a lower level that houses the kitchen and a fairly spacious area for various activities. The first and second floors are used as baktisala, while the third floor serves as the kuti, where the Sangha members reside.",
+            "But what I admire the most about this vihara is its youth organization, **Persaudaraan Muda-Mudi Vihara Buddha Paduma (PMVBP)**, also known as **SAMUVDA**.",
+            "ve known the leaders of SAMUVDA across several generations, dating back to 2018 when I was still serving as the chairman of **Persaudaraan Muda-Mudi Vihara Tri Ratna (PMVTR)**. Throughout the years, this youth organization has consistently produced outstanding leaders. Their strong bond, teamwork, and sense of family have always impressed me. Honestly, I've often wondered how they manage to build such a close-knit community that continues across different generations.",
+            "In 2026, I finally had the opportunity to work directly with them through the committee of **Musyawarah Daerah dan Pelatihan Daerah X Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara**, also known as **MPX**.",
+            "Compared to some of the other youth organizations I've worked with, PMV Buddha Paduma really stood out in terms of its teamwork and organizational capabilities. Their quality as a team was never in doubt, and together we managed to make MPX a huge success.",
+            "For me, this place is more than just another vihara I've visited. It's also a place where I've witnessed a Buddhist youth community grow, maintain its spirit, and produce great leaders over the years.",
+        ],
+        timeline: [
+            {
+                time: "13th December 2026",
+                event: "Transit to PMSBGBC's Inauguration",
+            },
+            {
+                time: "31st January - 1st February 2026",
+                event: "Visit to PMVBP",
+            },
+        ],
+    },
+    {
         id: "vihara-maha-kassapa-langkat",
         link: "/journal/visited-buddhist-site/vihara-maha-kassapa-langkat",
         description: "Visit to Vihara Maha Kassapa, Langkat, Indonesia",
@@ -27,7 +90,7 @@ export const siteList: BuddhistSite[] = [
         embedMap:
             "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.5145741222113!2d98.2980288106015!3d3.4673699510994282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3030c4a91df94595%3A0x8892dcedc541c4be!2sVihara%20Maha%20Kassapa!5e0!3m2!1sen!2sid!4v1796664144857!5m2!1sen!2sid",
         story: [
-            "On December 6th, 2026, my friends and I visited **Vihara Maha Kassapa** in Langkat. The vihara is led by **Y.M. Bhikkhu Suppasanno, Thera**, and has a fairly spacious complex.",
+            "On 6th December 2026, my friends and I visited **Vihara Maha Kassapa** in Langkat. The vihara is led by **Y.M. Bhikkhu Suppasanno, Thera**, and has a fairly spacious complex.",
             "At the front, there is the main vihara building, while the back area is used for the kitchen and storage. Next to the vihara, there is also a small museum that keeps some of the belongings and historical items of the late **Y.M. Bhikkhu Jinadhammo, Mahathera**. Among the collections are his **relics**, robes, a knife, and even the kuti where he used to live.",
             "One thing that really caught my attention was the number of small buildings scattered around the complex. These are individual rooms for people attending meditation retreats. The retreat rules here are quite strict, as participants are not allowed to talk throughout the retreat. That's why each participant gets their own small building, allowing them to maintain silence and focus on their practice without disturbing others.",
             "nother interesting thing about this vihara is that much of its land is planted with oil palm trees. I was curious about why they had so many, so I asked Bhante Suppasanno about it.",
@@ -525,6 +588,32 @@ export const siteList: BuddhistSite[] = [
 ];
 
 export const locationList: SiteLocation[] = [
+    {
+        id: "maha-vihara-sakya-buddha-gotama-binjai",
+        title: "Maha Vihara Sakya Buddha Gotama",
+        location: "Binjai, Indonesia",
+        date: "2026-12-13",
+        coordinates: {
+            latitude: 3.605653335640212,
+            longitude: 98.458535594657,
+        },
+        link: "/journal/visited-buddhist-site/maha-vihara-sakya-buddha-gotama-binjai",
+        locationLink: "https://maps.app.goo.gl/KxM5BNxR34ijtEPc8",
+        pic: imageRender.mahaViharaSakyaBuddhaGotamaBinjai,
+    },
+    {
+        id: "vihara-buddha-paduma-binjai",
+        title: "Vihara Buddha Paduma",
+        location: "Binjai, Indonesia",
+        date: "2026-12-13",
+        coordinates: {
+            latitude: 3.6093629925510693,
+            longitude: 98.49214557493976,
+        },
+        link: "/journal/visited-buddhist-site/vihara-buddha-paduma-binjai",
+        locationLink: "https://maps.app.goo.gl/YDKg4JvyqpLC6qAA7",
+        pic: imageRender.viharaBuddhaPadumaBinjai,
+    },
     {
         id: "vihara-maha-kassapa-langkat",
         title: "Vihara Maha Kassapa",

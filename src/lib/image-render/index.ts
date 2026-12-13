@@ -18,6 +18,7 @@ import smrajaLogo from "#lib/assets/image/logo/smraja.webp";
 import ehipassikoHouseMedan from "#lib/assets/image/vihara/ehipassiko_house_medan.webp";
 import kekLokSiTempleGeorgeTown from "#lib/assets/image/vihara/kek_lok_si_temple_george_town.webp";
 import mahaAuraSalaBuddhistCenterMedan from "#lib/assets/image/vihara/maha_aura_sala_buddhist_center_medan.webp";
+import mahaViharaSakyaBuddhaGotamaBinjai from "#lib/assets/image/vihara/maha_vihara_sakya_buddha_gotama_binjai.webp";
 import mahapajapatiBuddhistCenter from "#lib/assets/image/vihara/mahapajapati_buddhist_center_deli_serdang.webp";
 import samuderaMahaDharaniMedan from "#lib/assets/image/vihara/samudera_maha_dharani_medan.webp";
 import viharaAvalokitesvaraPadangsidimpuan from "#lib/assets/image/vihara/vihara_avalokitesvara_padangsidimpuan.webp";
@@ -26,6 +27,7 @@ import viharaBorobudurMedan from "#lib/assets/image/vihara/vihara_borobudur_meda
 import viharaBuddhaBerastagiKaro from "#lib/assets/image/vihara/vihara_buddha_berastagi_karo.webp";
 import viharaBuddhaLokaDeliserdang from "#lib/assets/image/vihara/vihara_buddha_loka_deli_serdang.webp";
 import viharaBuddhaNaradaDeliSerdang from "#lib/assets/image/vihara/vihara_buddha_narada_deli_serdang.webp";
+import viharaBuddhaPadumaBinjai from "#lib/assets/image/vihara/vihara_buddha_paduma_binjai.webp";
 import viharaDanaLakkhiSagaraMedan from "#lib/assets/image/vihara/vihara_dana_lakkhi_sagara_medan.webp";
 import viharaMahaDanaTebingtinggi from "#lib/assets/image/vihara/vihara_maha_dana_tebingtinggi.webp";
 import viharaMahaKassapaLangkat from "#lib/assets/image/vihara/vihara_maha_kassapa_langkat.webp";
@@ -75,4 +77,6 @@ export const imageRender = {
     viharaAvalokitesvaraPadangsidimpuan,
     viharaBuddhaNaradaDeliSerdang,
     viharaMahaKassapaLangkat,
+    viharaBuddhaPadumaBinjai,
+    mahaViharaSakyaBuddhaGotamaBinjai,
 };
