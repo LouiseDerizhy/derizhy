@@ -16,6 +16,32 @@ export const buddhisSiteIntro: JournalData = {
 
 export const siteList: BuddhistSite[] = [
     {
+        id: "vihara-dharma-cakra-buddhist-centre-medan",
+        link: "/journal/visited-buddhist-site/vihara-dharma-cakra-buddhist-centre-medan",
+        description:
+            "Visit to Vihara Dharma Cakra Buddhist Centre, Medan, Indonesia",
+        title: "Vihara Dharma Cakra Buddhist Centre",
+        location: "Medan, Indonesia",
+        locationLink: "https://maps.app.goo.gl/UKtpfnvJCHc6PLK77",
+        pic: imageRender.viharaDharmaCakraBuddhistCentreMedan,
+        time: "20th December 2026",
+        embedMap:
+            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.862581905138!2d98.6653770793457!3d3.6188743999999957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131f88039e4ed%3A0xf95a2ed4276c344d!2sVihara%20Dharma%20Cakra%20Buddhist%20Centre%20(DCBC)!5e0!3m2!1sen!2sid!4v1797780043228!5m2!1sen!2sid",
+        story: [
+            "On 20th December 2026, I was invited to give a Dhamma sharing session at **Vihara Dharma Cakra Buddhist Centre (DCBC)** in Medan.",
+            "I left early in the morning, but somehow managed to get a little lost along the way. When I was getting closer to the vihara, I noticed a small gateway leading to the Deli River with a sign that read '**Gerbang Fangshen DCBC**'. It was an unexpected little landmark that caught my attention.",
+            "DCBC is a three-story building, with each floor serving a different purpose. The first floor has a small altar room, along with a living area and kitchen. The second floor is used for Buddhist Sunday School (SMB), while the third floor houses the main baktisala.",
+            "The vihara is also home to **Y.M. Bhikkhu Pannasami, Mahathera**, who resides there. In addition, DCBC has its own Buddhist youth organization called **`Persaudaraan Muda-Mudi Vihara Dharma Cakra Buddhist Centre (PMVDCBC)**.",
+            "It was a nice opportunity to visit another Buddhist community in Medan, meet its members, and share some Dhamma together.",
+        ],
+        timeline: [
+            {
+                time: "20th December 2026",
+                event: "Dhammadesana in DCBC",
+            },
+        ],
+    },
+    {
         id: "maha-vihara-sakya-buddha-gotama-binjai",
         link: "/journal/visited-buddhist-site/maha-vihara-sakya-buddha-gotama-binjai",
         description:
@@ -588,6 +614,19 @@ export const siteList: BuddhistSite[] = [
 ];
 
 export const locationList: SiteLocation[] = [
+    {
+        id: "vihara-dharma-cakra-buddhist-centre-medan",
+        title: "Vihara Dharma Cakra Buddhist Centre",
+        location: "Medan, Indonesia",
+        date: "2026-12-20",
+        coordinates: {
+            latitude: 3.6189575789923873,
+            longitude: 98.66791693466735,
+        },
+        link: "/journal/visited-buddhist-site/vihara-dharma-cakra-buddhist-centre-medan",
+        locationLink: "https://maps.app.goo.gl/UKtpfnvJCHc6PLK77",
+        pic: imageRender.viharaDharmaCakraBuddhistCentreMedan,
+    },
     {
         id: "maha-vihara-sakya-buddha-gotama-binjai",
         title: "Maha Vihara Sakya Buddha Gotama",
