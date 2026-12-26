@@ -3,10 +3,8 @@
 @theme {
     --color-gray: #2b303b;
     --color-lightgray: #373d49;
-    --color-green: #5cecc6;
     --color-maroon: #c32148;
     --color-yellow: #f8e9a1;
-    --color-navy: #0d192b;
 }
 
 @layer base {
@@ -46,54 +44,13 @@
         user-select: none;
     }
 
-    .ellipsis-text {
-        display: -webkit-box;
-        -webkit-line-clamp: 1;
-        line-clamp: 1;
-        -webkit-box-orient: horizontal;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: normal;
-    }
-
     button,
     a {
         cursor: pointer;
     }
 }
 
-@layer utilities {
-    .border-opacity-0 {
-        --tw-border-opacity: 0;
-    }
-
-    .border-opacity-100 {
-        --tw-border-opacity: 1;
-    }
-}
-
 @layer components {
-    .gradient-text {
-        background-image: linear-gradient(
-            -225deg,
-            #f8e9a1 0%,
-            #b72946 33%,
-            #6cf7b2 66%,
-            #f8e9a1 100%
-        );
-        background-size: 200% auto;
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: textclip 3s linear infinite;
-    }
-
-    @keyframes textclip {
-        to {
-            background-position: 200% center;
-        }
-    }
-
     /* ICONS */
 
     .fa-android::before {
@@ -114,10 +71,6 @@
 
     .fa-browser::before {
         content: "\1f5d4";
-    }
-
-    .fa-calendar::before {
-        content: "\f133";
     }
 
     .fa-cart-shopping::before {
@@ -150,10 +103,6 @@
 
     .fa-envelope::before {
         content: "\f0e0";
-    }
-
-    .fa-eye::before {
-        content: "\f06e";
     }
 
     .fa-facebook::before {
@@ -200,10 +149,6 @@
         content: "\f5fd";
     }
 
-    .fa-link::before {
-        content: "\f0c1";
-    }
-
     .fa-linkedin::before {
         content: "\f08c";
     }
@@ -220,16 +165,8 @@
         content: "\f002";
     }
 
-    .fa-map-location-dot::before {
-        content: "\f5a0";
-    }
-
     .fa-node-js::before {
         content: "\f3d3";
-    }
-
-    .fa-paint-roller::before {
-        content: "\f5aa";
     }
 
     .fa-postgresql::before {
@@ -304,10 +241,6 @@
         content: "\f4bf";
     }
 
-    .fa-light {
-        font-weight: 300;
-    }
-
     .fa-regular {
         font-weight: 400;
     }
@@ -349,7 +282,6 @@
 
     .fa,
     .fa-brands,
-    .fa-light,
     .fa-solid,
     .fab {
         -moz-osx-font-smoothing: grayscale;
@@ -369,7 +301,6 @@
     }
 
     .fa-solid,
-    .fa-light,
     .fa-regular {
         font-family: "Font Awesome Pro";
     }

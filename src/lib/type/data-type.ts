@@ -39,14 +39,6 @@ export type Education = {
     link: string;
 };
 
-export type Review = {
-    name: string;
-    role: string;
-    img: string;
-    url: string;
-    desc: string;
-};
-
 export type Skill = {
     skill: string;
     icon: IconImage;
@@ -149,12 +141,6 @@ export type Contact = {
     label: string;
 };
 
-export type FunFact = {
-    icon: IconImage;
-    link: string;
-    content: string;
-};
-
 export type SearchBarTypeCount = {
     type: string;
     count: number;
@@ -189,5 +175,4 @@ export type SiteLocation = {
     link: string;
     pic: string;
     locationLink: string;
-    description?: string;
 };

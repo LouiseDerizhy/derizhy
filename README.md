@@ -15,9 +15,3 @@
 | ------------------ | ---------------------------------------- |
 | Font Awesome       | [Font Awesome](https://fontawesome.com/) |
 | Animated on Scroll | [AOS](https://michalsnik.github.io/aos)  |
-
-#### Inspiration
-
-| Author        | Link                                                        |
-| ------------- | ----------------------------------------------------------- |
-| @animationbro | [AnimationBro](https://codepen.io/animationbro/pen/OJQEVEj) |
