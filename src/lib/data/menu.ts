@@ -6,11 +6,6 @@ export const menuForNav: Menu[] = [
     {
         title: "Home",
         link: "/",
-        subMenu: [
-            { title: "Home", link: "#home" },
-            { title: "Journal", link: "#journal" },
-            { title: "Contact", link: "#footer" },
-        ],
     },
     {
         title: "Portfolio",
@@ -26,6 +21,11 @@ export const menuForNav: Menu[] = [
     {
         title: "Journal",
         link: "/journal",
+    },
+    {
+        // The footer is on every page
+        title: "Contact",
+        link: "#footer",
     },
 ];
 

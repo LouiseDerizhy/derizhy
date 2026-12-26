@@ -23,6 +23,11 @@
         scroll-behavior: smooth;
     }
 
+    /* Keep the page still behind an open dialog */
+    html:has(dialog[open]) {
+        overflow: hidden;
+    }
+
     html,
     body {
         overflow-x: hidden;
@@ -87,22 +92,6 @@
         to {
             background-position: 200% center;
         }
-    }
-
-    @keyframes fadeInSlide {
-        0% {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-
-        100% {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .animate-fadeInSlide {
-        animation: fadeInSlide 0.25s ease forwards;
     }
 
     /* ICONS */

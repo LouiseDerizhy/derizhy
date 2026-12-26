@@ -3,6 +3,14 @@ import type { FooterData } from "#lib/type/data-type.js";
 export const footerData: FooterData = {
     sections: [
         {
+            title: "Explore",
+            links: [
+                { title: "Home", href: "/" },
+                { title: "Portfolio", href: "/portfolio" },
+                { title: "Journal", href: "/journal" },
+            ],
+        },
+        {
             title: "Portfolio",
             links: [
                 { title: "Profile", href: "/portfolio#profile" },
@@ -28,7 +36,6 @@ export const footerData: FooterData = {
                 {
                     title: "Visited Buddhist Site",
                     href: "/journal/visited-buddhist-site",
-                    target: "",
                 },
             ],
         },
@@ -62,26 +69,22 @@ export const footerData: FooterData = {
         {
             label: "Instagram",
             icon: "fab fa-instagram",
-            href: "https://www.instagram.com/derizheese",
-            target: "_blank",
+            link: "https://www.instagram.com/derizheese",
         },
         {
             label: "Facebook",
             icon: "fab fa-facebook",
-            href: "https://www.facebook.com/derizhylouise",
-            target: "_blank",
+            link: "https://www.facebook.com/derizhylouise",
         },
         {
             label: "LinkedIn",
             icon: "fab fa-linkedin",
-            href: "https://www.linkedin.com/in/louisederizhy",
-            target: "_blank",
+            link: "https://www.linkedin.com/in/louisederizhy",
         },
         {
             label: "Github",
-            icon: "fa-brands fa-github",
-            href: "https://github.com/LouiseDerizhy",
-            target: "_blank",
+            icon: "fab fa-github",
+            link: "https://github.com/LouiseDerizhy",
         },
     ],
 };

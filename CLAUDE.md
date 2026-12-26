@@ -42,15 +42,15 @@ Louise prefers a **modern minimalist** UI: generous whitespace, few borders and 
 
 Colors are defined in `@theme` in `src/app.css`:
 
-| Color       | Hex       | Use                                                                                          |
-| ----------- | --------- | -------------------------------------------------------------------------------------------- |
-| white       | `#ffffff` | Page background; text on `gray`                                                              |
-| `gray`      | `#2b303b` | Primary: text on white, and dark surfaces (header, footer, hero, icon tiles, buttons)        |
-| `lightgray` | `#373d49` | Secondary dark surface next to `gray` (photo placeholder, button hover, mobile drawer)       |
-| `yellow`    | `#f8e9a1` | Main accent: text and links on `gray`; on white only as a fill (active filter, timeline dot) |
-| `maroon`    | `#c32148` | Small emphasis: links, highlights and hover text on white, hover in dark drawer              |
-| `green`     | `#5cecc6` | Defined but not used by any class                                                            |
-| `navy`      | `#0d192b` | Defined but not used by any class                                                            |
+| Color       | Hex       | Use                                                                                                                      |
+| ----------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| white       | `#ffffff` | Page background; text on `gray`                                                                                          |
+| `gray`      | `#2b303b` | Primary: text on white, and dark surfaces (header, footer, hero, icon tiles, buttons)                                    |
+| `lightgray` | `#373d49` | Secondary dark surface next to `gray` (photo placeholder, button hover, mobile drawer)                                   |
+| `yellow`    | `#f8e9a1` | Main accent: text, links, hover and primary button fill on `gray`; on white only as a fill (active filter, timeline dot) |
+| `maroon`    | `#c32148` | Small emphasis: links, highlights and hover text on white                                                                |
+| `green`     | `#5cecc6` | Defined but not used by any class                                                                                        |
+| `navy`      | `#0d192b` | Defined but not used by any class                                                                                        |
 
 - Contrast: never put `yellow` or `green` text on white (below 1.5:1), or `maroon` text on `gray` (2.3:1). Text on a `yellow` fill is `gray`.
 - Cards are white with a hairline border and no shadow.

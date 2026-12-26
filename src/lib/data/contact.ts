@@ -32,12 +32,13 @@ export const portfolioContactData: Contact[] = [
         link: "https://github.com/LouiseDerizhy",
         label: "Github",
     },
-    {
-        icon: "fa-regular fa-file-pdf",
-        link: cv,
-        label: "Curriculum Vitae",
-    },
 ];
+
+export const curriculumVitae: Contact = {
+    icon: "fa-regular fa-file-pdf",
+    link: cv,
+    label: "Download CV",
+};
 
 export const homeContactData: Contact[] = [
     {

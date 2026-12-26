@@ -86,13 +86,6 @@ export type FooterLink = {
     target?: string;
 };
 
-export type SocialLink = {
-    label: string;
-    icon: string;
-    href: string;
-    target?: string;
-};
-
 export type FooterSection = {
     title: string;
     links: FooterLink[];
@@ -100,7 +93,7 @@ export type FooterSection = {
 
 export type FooterData = {
     sections: FooterSection[];
-    social: SocialLink[];
+    social: Contact[];
 };
 
 export type JournalData = {

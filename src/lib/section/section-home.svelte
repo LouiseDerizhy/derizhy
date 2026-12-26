@@ -1,15 +1,17 @@
 <script lang="ts">
     import Avatar from "#lib/assets/image/profile/derizhy.webp";
+    import ContactIcons from "#lib/custom-components/contact-icons.svelte";
     import { homeContactData } from "#lib/data/contact.js";
 </script>
 
 <section
     id="home"
-    class="bg-gray flex h-full min-h-screen w-full flex-col items-center justify-center px-10 pt-32 pb-20 text-white"
+    class="bg-gray flex min-h-screen w-full flex-col items-center justify-center px-6 pt-28 pb-16 text-white"
 >
     <div class="text-center" data-aos="fade-up" data-aos-duration="400">
-        <h2 class="mb-10 text-4xl font-semibold tracking-wide sm:text-5xl">
-            Hi! I am <span class="text-yellow underline">Louise Derizhy</span>
+        <h2 class="mb-8 text-4xl font-semibold tracking-wide sm:text-5xl">
+            Hi! I am
+            <span class="text-yellow whitespace-nowrap">Louise Derizhy</span>
         </h2>
         <p class="text-lg sm:text-xl">
             By profession, I'm a
@@ -21,25 +23,25 @@
             and love solving Rubik's cubes as a
             <span class="font-semibold">Speedcuber</span>.
         </p>
-        <div class="my-5 flex justify-center sm:my-10">
-            <img
-                src={Avatar}
-                alt="Louise Derizhy"
-                class="h-40 w-40 rounded-full transition-transform duration-300 hover:scale-110 hover:sm:scale-125"
-            />
+        <img
+            src={Avatar}
+            alt="Louise Derizhy"
+            class="mx-auto my-8 h-40 w-40 rounded-full"
+        />
+        <div class="mb-8 flex flex-wrap justify-center gap-3">
+            <a
+                href="/portfolio"
+                class="bg-yellow text-gray hover:bg-yellow/80 rounded-sm border border-transparent px-6 py-3 font-medium transition-colors duration-300"
+            >
+                Portfolio
+            </a>
+            <a
+                href="/journal"
+                class="rounded-sm border border-white/30 px-6 py-3 font-medium transition-colors duration-300 hover:border-white"
+            >
+                Journal
+            </a>
         </div>
-        <div class="text-gray flex flex-wrap justify-center gap-6 text-2xl">
-            {#each homeContactData as contact (contact.label)}
-                <a
-                    aria-label={contact.label}
-                    href={contact.link}
-                    target="_blank"
-                    title={contact.label}
-                    class="flex h-16 w-16 items-center justify-center rounded-full bg-white transition-transform duration-700 hover:rotate-360"
-                >
-                    <span class={contact.icon}></span>
-                </a>
-            {/each}
-        </div>
+        <ContactIcons contacts={homeContactData} />
     </div>
 </section>

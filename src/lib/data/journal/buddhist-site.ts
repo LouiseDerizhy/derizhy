@@ -316,7 +316,7 @@ export const siteList: BuddhistSite[] = [
         ],
         timeline: [
             {
-                time: "16th May 2026",
+                time: "26th May 2026",
                 event: "Birthday of Suhu Xian Hai",
             },
         ],
@@ -336,7 +336,7 @@ export const siteList: BuddhistSite[] = [
         story: [
             "On 24th May 2026, I went to **ITBC** to participate in a dhammadesana competition. I have visited this vihara for several times. Most people simply call it ITBC. This vihara also has a youth organization called **PMV Sakyamuni Buddha - Indonesia Theravada Buddhist Centre (PMMITBC)**.",
             "Located in the **Cemara Asri** area, one of the more elite neighborhoods in Medan, the vihara has a large complex with several buildings such as **Dwi Dharmasala** and **Eka Dharmasala**. There's also a building for Sunday school and a temple called **Candi Somdet Nyanasamvara**.",
-            "I actually have quite a lot of memories connected to this place. Back in 2024, I attended the inauguration of **Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara here**. I also joined a Dharma talk competition and unexpectedly won 3rd place. Besides that, I was also part of the committee for **Dhamma Vidya XI**, a Buddhist spiritual training program for children that was held here. I've been invited to several other events held at this vihara over the years.",
+            "I actually have quite a lot of memories connected to this place. Back in 2024, I attended the inauguration of **Sekber PMVBI (Pemuda Buddhayana) Provinsi Sumatera Utara here**. In 2023, I also joined a Dharma talk competition and unexpectedly won 3rd place. Besides that, I was also part of the committee for **Dhamma Vidya XI**, a Buddhist spiritual training program for children that was held here. I've been invited to several other events held at this vihara over the years.",
         ],
         timeline: [
             {
@@ -362,7 +362,7 @@ export const siteList: BuddhistSite[] = [
             },
             {
                 time: "28th May 2023",
-                event: "2024 Dhammadesana Competition",
+                event: "2023 Dhammadesana Competition",
             },
         ],
     },

@@ -1,29 +1,24 @@
 <script lang="ts">
+    import ContactIcons from "#lib/custom-components/contact-icons.svelte";
     import { footerData } from "#lib/data/footer.js";
 </script>
 
-<footer
-    id="footer"
-    class="bg-gray relative z-20 h-full py-2 text-white select-none"
->
-    <div class="mx-auto my-12.5 max-w-[1170px]">
-        <div class="flex flex-wrap">
+<footer id="footer" class="bg-gray relative z-20 px-6 text-white select-none">
+    <div class="mx-auto max-w-[1120px] pt-16 pb-8">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {#each footerData.sections as section (section.title)}
-                <div
-                    class="mb-8 w-full px-4 min-[576px]:mb-0 min-[576px]:w-1/2 md:w-1/4"
-                >
-                    <h4
-                        class="relative mb-9 text-lg font-medium text-white content-[''] before:absolute before:-bottom-2.5 before:left-0 before:box-border before:h-0.5 before:w-12.5 before:bg-white"
-                    >
-                        {section.title}
-                    </h4>
-                    <ul class="list-none">
+                <div>
+                    <h2 class="mb-4 font-semibold">{section.title}</h2>
+                    <ul class="flex flex-col gap-2.5">
                         {#each section.links as link (link.title)}
-                            <li class="not-last:mb-2.5">
+                            <li>
                                 <a
-                                    class="block text-base font-light text-white transition-all duration-300 ease-in-out hover:pl-2"
+                                    class="hover:text-yellow text-sm text-white/80 transition-colors duration-300"
                                     href={link.href}
                                     target={link.target}
+                                    rel={link.target === "_blank"
+                                        ? "noopener noreferrer"
+                                        : undefined}
                                 >
                                     {link.title}
                                 </a>
@@ -32,31 +27,12 @@
                     </ul>
                 </div>
             {/each}
-            <div
-                class="mb-8 w-full px-4 max-[576px]:mb-0 min-[576px]:w-1/2 md:w-1/4"
-            >
-                <h4
-                    class="relative mb-9 text-lg font-medium text-white content-[''] before:absolute before:-bottom-2.5 before:left-0 before:box-border before:h-0.5 before:w-12.5 before:bg-white"
-                >
-                    Find Me
-                </h4>
-                <div class="flex gap-2">
-                    {#each footerData.social as social (social.href)}
-                        {#if social.href}
-                            <a
-                                class="text-gray flex h-8 w-8 items-center justify-center rounded-full bg-white/90 transition-transform duration-700 hover:rotate-360"
-                                href={social.href}
-                                target={social.target}
-                                aria-label={social.label}
-                                title={social.label}
-                            >
-                                <i class={social.icon}></i>
-                            </a>
-                        {/if}
-                    {/each}
-                </div>
-            </div>
         </div>
-        <h2 class="mx-auto my-4 text-center">© 2026 Louise Derizhy</h2>
+        <div
+            class="mt-12 flex flex-col items-center gap-6 border-t border-white/15 pt-8 md:flex-row-reverse md:justify-between"
+        >
+            <ContactIcons contacts={footerData.social} />
+            <p class="text-sm text-white/80">© 2026 Louise Derizhy</p>
+        </div>
     </div>
 </footer>
