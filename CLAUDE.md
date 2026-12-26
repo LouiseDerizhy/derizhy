@@ -73,6 +73,12 @@ The detail page, its metadata and prerendering follow from the data. Update `tim
 
 Create `src/routes/journal/<slug>/+page.svelte` using `JournalArticle` (page title, back link, text width) `JournalSection` (heading and paragraphs) and, for dated items, `JournalTimeline` from `src/lib/custom-components/`, put its text in `src/lib/data/journal/<slug>.ts`, and add it to `journalMenu` in `src/lib/data/journal.ts`, which feeds the journal list, search and metadata.
 
+## Adding software
+
+The `/software` page renders `src/lib/data/software.ts`. Add an entry at the top, with its text condensed from the README of its repository (user-facing parts only, no build instructions) and a Font Awesome `icon`. For a new version, update `version`, `link` and `size` together. `link` is the direct file URL of a GitHub release (`.../releases/download/<tag>/<file>`), so the download starts on click; Google Drive links show a warning page first. The page description in `menu.ts` names the apps.
+
+## Sitemap
+
 `static/sitemap.xml` is maintained by hand and lists only the top-level pages.
 
 ## Environment

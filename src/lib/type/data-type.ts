@@ -80,6 +80,27 @@ export type Project = {
     techs: string[];
 };
 
+export type SoftwareDownload = {
+    label: string;
+    icon: string;
+    link: string;
+    size: string;
+};
+
+export type Software = {
+    id: string;
+    title: string;
+    subtitle: string;
+    icon: string;
+    version: string;
+    platforms: string[];
+    summary: string;
+    downloads: SoftwareDownload[];
+    github: string;
+    details: { title: string; points: string[] }[];
+    techs: string[];
+};
+
 export type FooterLink = {
     title: string;
     href: string;

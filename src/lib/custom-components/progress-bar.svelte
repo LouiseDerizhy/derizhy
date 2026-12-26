@@ -6,9 +6,18 @@
     let progress: number = $state(0);
     let interval: ReturnType<typeof setInterval> | null = $state(null);
 
+    function stopInterval() {
+        if (interval) {
+            clearInterval(interval);
+            interval = null;
+        }
+    }
+
     onMount(() => {
-        beforeNavigate(({ shallow, type }) => {
-            if (shallow && type === 'goto') return;
+        beforeNavigate(({ shallow, type, willUnload }) => {
+            // Downloads and external links never reach afterNavigate
+            if (willUnload) return;
+            if (shallow && type === "goto") return;
             if (!progressBar) return;
 
             progress = 0;
@@ -18,40 +27,32 @@
             progress = 40;
             progressBar.style.width = progress + "%";
 
+            stopInterval();
             interval = setInterval(() => {
-                    if (progress < 90) {
-                        progress += 10;
-                        (progressBar!).style.width = progress + "%";
-                    }
+                if (progress < 90) {
+                    progress += 10;
+                    progressBar!.style.width = progress + "%";
+                }
             }, 400);
         });
 
         afterNavigate(({ shallow, type }) => {
-            if (shallow && type === 'goto') return;
+            if (shallow && type === "goto") return;
             if (!progressBar) return;
 
             progress = 100;
             progressBar.style.width = "100%";
 
-            if (interval) {
-                clearInterval(interval);
-                interval = null;
-            }
+            stopInterval();
 
             setTimeout(() => {
-                    progress = 0;
-                    (progressBar!).style.width = "0%";
-                },
-                500
-            );
+                progress = 0;
+                progressBar!.style.width = "0%";
+            }, 500);
         });
     });
 
-    onDestroy(() => {
-        if (interval) {
-            clearInterval(interval);
-        }
-    });
+    onDestroy(stopInterval);
 </script>
 
 <div

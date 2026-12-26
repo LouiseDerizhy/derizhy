@@ -7,6 +7,7 @@ export const footerData: FooterData = {
             links: [
                 { title: "Home", href: "/" },
                 { title: "Portfolio", href: "/portfolio" },
+                { title: "Software", href: "/software" },
                 { title: "Journal", href: "/journal" },
             ],
         },

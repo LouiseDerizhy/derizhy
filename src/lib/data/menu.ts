@@ -19,6 +19,10 @@ export const menuForNav: Menu[] = [
         ],
     },
     {
+        title: "Software",
+        link: "/software",
+    },
+    {
         title: "Journal",
         link: "/journal",
     },
@@ -41,6 +45,12 @@ export const menu: MetaMenu[] = [
         link: "/portfolio",
         description:
             "Louise Derizhy - Software Engineer specializing in full stack development with Svelte, Tailwind CSS, and TypeScript.",
+    },
+    {
+        title: "Software",
+        link: "/software",
+        description:
+            "Apps built by Louise Derizhy, free to download: PDF Manager and Password Storage.",
     },
     {
         title: "Journal",

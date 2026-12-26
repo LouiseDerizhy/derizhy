@@ -96,6 +96,10 @@
 
     /* ICONS */
 
+    .fa-android::before {
+        content: "\f17b";
+    }
+
     .fa-angular::before {
         content: "\f420";
     }
@@ -276,12 +280,20 @@
         content: "\f0c0";
     }
 
+    .fa-vault::before {
+        content: "\e2c5";
+    }
+
     .fa-vihara::before {
         content: "\f6a7";
     }
 
     .fa-whatsapp::before {
         content: "\f232";
+    }
+
+    .fa-windows::before {
+        content: "\f17a";
     }
 
     .fa-xmark::before {
