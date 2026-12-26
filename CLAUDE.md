@@ -30,7 +30,7 @@ Content lives in typed data files; Svelte files only render it. Most updates tou
 
 - Import with the `#lib/` alias (not `$lib`) and an explicit extension: `#lib/utils/index.js` for a `.ts` file, `.svelte` for components.
 - SvelteKit config is in `vite.config.ts`; there is no `svelte.config.js`.
-- Use Svelte 5 runes in new code. `map.svelte` still uses legacy syntax (`export let`); don't mix the two in one file.
+- Use Svelte 5 runes.
 - Font Awesome is self-hosted, and only icons declared in `src/app.css` render. For a new icon, add its `.fa-name::before` rule there.
 - Long text is an array of paragraphs rendered by `parseCustomHTML`, which supports only `**bold**` and lines starting with `- `. Its output goes into `{@html}`, so never pass it untrusted input.
 - Lists are ordered newest first. Display dates look like `20th December 2026`.
@@ -83,7 +83,7 @@ The `/software` page renders `src/lib/data/software.ts`. Add an entry at the top
 
 ## Environment
 
-`PUBLIC_MAPTILER_KEY` (map tiles) is declared in `src/env.ts` and imported from `$app/env/public`. Set it in `.env.local`; CI reads it from a GitHub secret. Without it everything builds, but the map stays blank. It ends up in the client bundle, so never put a real secret in a `PUBLIC_` variable.
+`PUBLIC_MAPTILER_KEY` (map tiles) is declared in `src/env.ts` and imported from `$app/env/public`. Set it in `.env.local`; CI reads it from a GitHub secret. Without it everything builds, but the map shows an error message. The key only works on allowed origins: use `http://localhost:5175` (`pnpm dev --port 5175`) to see the map locally. It ends up in the client bundle, so never put a real secret in a `PUBLIC_` variable.
 
 ## Deployment
 
