@@ -1,188 +1,85 @@
 <script lang="ts">
-    import { goto } from "$app/navigation";
-    import { siteList } from "#lib/data/journal/buddhist-site.js";
-    import { parseCustomHTML } from "#lib/utils/index.js";
+    import JournalArticle from "#lib/custom-components/journal-article.svelte";
+    import JournalSection from "#lib/custom-components/journal-section.svelte";
+    import JournalTimeline from "#lib/custom-components/journal-timeline.svelte";
     import type { PageData } from "./$types";
 
     let { data }: { data: PageData } = $props();
-
-    const maxVisible = 5;
-    let currentPage = $derived(data.currentIndex + 1);
-    let totalPages = $derived(data.totalData);
-
-    let start = $derived(Math.max(1, currentPage - Math.floor(maxVisible / 2)));
-    let end = $derived(start + maxVisible - 1);
-
-    let adjustedStart = $derived(
-        end > totalPages ? Math.max(1, totalPages - maxVisible + 1) : start,
-    );
-
-    let adjustedEnd = $derived(end > totalPages ? totalPages : end);
-
-    let pages = $derived(
-        Array.from(
-            { length: adjustedEnd - adjustedStart + 1 },
-            (_, i) => adjustedStart + i,
-        ),
-    );
 </script>
 
-<section class="text-gray h-full min-h-screen w-full text-sm md:text-lg">
-    <div
-        class="flex flex-col gap-4 px-16 pt-48 min-[1536px]:px-[480px] sm:px-36 xl:px-80"
-        data-aos="fade-right"
-        data-aos-duration="2000"
+<JournalArticle
+    title={data.title}
+    backHref="/journal/visited-buddhist-site"
+    backLabel="Visited Buddhist Site"
+>
+    {#snippet meta()}
+        <a
+            href={data.locationLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-maroon transition-colors duration-300"
+        >
+            <span class="fa-regular fa-location-dot"></span>
+            {data.location}
+        </a>
+    {/snippet}
+
+    <JournalSection title="My Story About It" paragraphs={data.story}>
+        <img
+            src={data.pic}
+            alt={data.title}
+            class="mb-6 aspect-[9/11] w-full rounded-sm object-cover md:float-left md:mr-8 md:mb-4 md:w-72"
+        />
+    </JournalSection>
+    <JournalSection title="Memorable Visit Timeline">
+        <JournalTimeline
+            items={data.timeline.map(({ event, time, link }) => ({
+                label: event,
+                time,
+                link,
+            }))}
+        />
+    </JournalSection>
+    <JournalSection title="Google Maps">
+        <iframe
+            title={data.title}
+            src={data.embedMap}
+            class="h-[300px] w-full rounded-sm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+    </JournalSection>
+    <nav
+        aria-label="Other sites"
+        class="border-gray/15 grid grid-cols-2 gap-6 border-t pt-6"
     >
-        <div class="border-b-2">
-            <a
-                href="./"
-                class="mb-4 inline-block transition-transform duration-300 hover:-translate-x-2.5"
-            >
-                <span class="fa-regular fa-chevron-left"></span>
-                Back to Visited Buddhist Site Journal
+        {#if data.prev}
+            <a href={data.prev.link} class="group">
+                <span class="text-gray/70 text-sm">
+                    <span class="fa-regular fa-chevron-left" aria-hidden="true"
+                    ></span>
+                    Previous
+                </span>
+                <span
+                    class="group-hover:text-maroon mt-1 block text-base font-semibold transition-colors duration-300"
+                >
+                    {data.prev.title}
+                </span>
             </a>
-            <h2 class="text-3xl font-semibold uppercase sm:text-4xl">
-                {data.title}
-            </h2>
-            <p>
-                <span class="fa-regular fa-location-dot"></span>
-                {data.location}
-            </p>
-        </div>
-        <div>
-            <h3 class="text-xl font-semibold uppercase sm:text-2xl">
-                My Story About It
-            </h3>
-            <div class="flex flex-col sm:block">
-                <div
-                    class="float-left mr-4 mb-2 flex h-88 w-full items-center justify-center rounded-sm md:w-72"
+        {/if}
+        {#if data.next}
+            <a href={data.next.link} class="group col-start-2 text-right">
+                <span class="text-gray/70 text-sm">
+                    Next
+                    <span class="fa-regular fa-chevron-right" aria-hidden="true"
+                    ></span>
+                </span>
+                <span
+                    class="group-hover:text-maroon mt-1 block text-base font-semibold transition-colors duration-300"
                 >
-                    <img
-                        src={data.pic}
-                        alt={data.title}
-                        class="h-full w-full rounded-sm object-cover"
-                    />
-                </div>
-                {#each data.story as p, i (i)}
-                    <p class="mb-4 text-justify last:mb-2">
-                        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                        {@html parseCustomHTML(p, false)}
-                    </p>
-                {/each}
-            </div>
-        </div>
-        <div class="mb-4">
-            <h3 class="text-xl font-semibold uppercase sm:text-2xl">
-                Memorable Visit Timeline
-            </h3>
-            <div class="flex flex-col sm:block">
-                <div
-                    class="border-gray overflow-x-auto rounded-sm border bg-white shadow-lg"
-                >
-                    <table class="min-w-full border-collapse text-sm">
-                        <thead
-                            class="bg-gray text-md text-left font-semibold text-white uppercase"
-                        >
-                            <tr>
-                                <th class="border-gray border-b px-6 py-5">
-                                    Time
-                                </th>
-                                <th class="border-gray border-b px-6 py-5">
-                                    Event
-                                </th>
-                                <th class="border-gray border-b px-6 py-5">
-                                    Link
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="text-gray text-sm">
-                            {#each data.timeline as timeline (timeline.time)}
-                                <tr
-                                    class="border-b border-zinc-100 transition-colors duration-200 hover:bg-zinc-50"
-                                >
-                                    <td class="px-6 py-5 align-top">
-                                        <span
-                                            class="bg-yellow inline-flex rounded-full px-3 py-1.5 text-xs whitespace-nowrap"
-                                        >
-                                            {timeline.time}
-                                        </span>
-                                    </td>
-                                    <td
-                                        class="max-w-lg px-6 py-5 align-top leading-7"
-                                    >
-                                        {timeline.event}
-                                    </td>
-                                    <td class="px-6 py-5 align-top">
-                                        {#if timeline.link}
-                                            <a
-                                                href={timeline.link}
-                                                target="_blank"
-                                                class="cursor-pointer"
-                                                aria-label={timeline.link}
-                                            >
-                                                <span
-                                                    class="fa-regular fa-eye text-lg duration-300 hover:text-xl"
-                                                ></span>
-                                            </a>
-                                        {/if}
-                                    </td>
-                                </tr>
-                            {/each}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div>
-            <h3 class="text-xl font-semibold uppercase sm:text-2xl">
-                Google Maps
-            </h3>
-            <div>
-                <iframe
-                    title={data.title}
-                    src={data.embedMap}
-                    class="h-[300px] w-full"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-            </div>
-        </div>
-        <div class="mt-8 flex justify-center gap-2 md:gap-4">
-            <button
-                aria-label="Previous Page"
-                disabled={!data.prevId}
-                onclick={() =>
-                    data.prevId &&
-                    goto(`/journal/visited-buddhist-site/${data.prevId}`)}
-                class="border-gray hover:bg-gray flex h-12 w-12 items-center justify-center rounded-sm border transition-all duration-200 ease-out hover:text-white"
-            >
-                <span class="fa-regular fa-chevron-left"></span>
-            </button>
-            {#each pages as page (page)}
-                <button
-                    class="flex h-12 w-12 items-center justify-center rounded-sm border {page ===
-                    currentPage
-                        ? 'bg-gray font-semibold text-white'
-                        : 'hover:bg-gray transition-all duration-200 ease-out hover:text-white'}"
-                    onclick={() => {
-                        const target = page - 1;
-                        const id = siteList[target]?.id;
-                        if (id) goto(`/journal/visited-buddhist-site/${id}`);
-                    }}
-                >
-                    {page}
-                </button>
-            {/each}
-            <button
-                aria-label="Next Page"
-                disabled={!data.nextId}
-                onclick={() =>
-                    data.nextId &&
-                    goto(`/journal/visited-buddhist-site/${data.nextId}`)}
-                class="border-gray hover:bg-gray flex h-12 w-12 items-center justify-center rounded-sm border transition-all duration-200 ease-out hover:text-white"
-            >
-                <span class="fa-regular fa-chevron-right"></span>
-            </button>
-        </div>
-    </div>
-</section>
+                    {data.next.title}
+                </span>
+            </a>
+        {/if}
+    </nav>
+</JournalArticle>

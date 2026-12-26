@@ -25,7 +25,7 @@ export const journalMenu: JournalMenu[] = [
         title: "Speedcubing",
         link: "/journal/speedcubing",
         description:
-            "People missunderstood this as a brain game, but speedcubing is fun",
+            "People misunderstood this as a brain game, but speedcubing is fun",
         time: "23rd October 2025",
         icon: { src: imageRender.cubeIcon, type: "svg" },
         type: ["Hobbies"],

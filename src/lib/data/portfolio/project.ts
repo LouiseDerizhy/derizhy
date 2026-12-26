@@ -89,7 +89,7 @@ export const project: Project[] = [
         ],
         time: "December 2023 - Now",
         description: [
-            "My **personal** dan **portfolio website** that basesd SvelteKit, Tailwind CSS, TypeScript and deployed with Github Pages.",
+            "My **personal** and **portfolio website**, based on SvelteKit, Tailwind CSS, and TypeScript, and deployed with GitHub Pages.",
         ],
         techs: ["Svelte", "Tailwind CSS", "TypeScript", "HTML", "Git"],
     },

@@ -8,6 +8,6 @@
     <link rel="canonical" href={`https://derizhy.com${page.url.pathname}`} />
 </svelte:head>
 
-<div class="bg-[url('#lib/assets/svg/background.svg')] bg-repeat pb-40">
+<div class="pb-40">
     {@render children()}
 </div>

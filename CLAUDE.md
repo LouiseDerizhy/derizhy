@@ -42,34 +42,36 @@ Louise prefers a **modern minimalist** UI: generous whitespace, few borders and 
 
 Colors are defined in `@theme` in `src/app.css`:
 
-| Color       | Hex       | Use                                                                                                  |
-| ----------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| white       | `#ffffff` | Page background; text on `gray`                                                                      |
-| `gray`      | `#2b303b` | Primary: text on white, and dark surfaces (header, footer, cards, buttons)                           |
-| `lightgray` | `#373d49` | Secondary dark surface next to `gray` (card media area, mobile drawer)                               |
-| `yellow`    | `#f8e9a1` | Main accent: text and links on `gray`; on white only as a fill (badge, active filter)                |
-| `maroon`    | `#c32148` | Small emphasis: inline links and highlights on white, count badges, tech chips, hover in dark drawer |
-| `green`     | `#5cecc6` | Defined but not used by any class                                                                    |
-| `navy`      | `#0d192b` | Defined but not used by any class                                                                    |
+| Color       | Hex       | Use                                                                                          |
+| ----------- | --------- | -------------------------------------------------------------------------------------------- |
+| white       | `#ffffff` | Page background; text on `gray`                                                              |
+| `gray`      | `#2b303b` | Primary: text on white, and dark surfaces (header, footer, hero, icon tiles, buttons)        |
+| `lightgray` | `#373d49` | Secondary dark surface next to `gray` (photo placeholder, button hover, mobile drawer)       |
+| `yellow`    | `#f8e9a1` | Main accent: text and links on `gray`; on white only as a fill (active filter, timeline dot) |
+| `maroon`    | `#c32148` | Small emphasis: links, highlights and hover text on white, hover in dark drawer              |
+| `green`     | `#5cecc6` | Defined but not used by any class                                                            |
+| `navy`      | `#0d192b` | Defined but not used by any class                                                            |
 
 - Contrast: never put `yellow` or `green` text on white (below 1.5:1), or `maroon` text on `gray` (2.3:1). Text on a `yellow` fill is `gray`.
+- Cards are white with a hairline border and no shadow.
+- Secondary text on white is `text-gray/70`; hairlines are `border-gray/15` or `/20`.
 - `bg-gray` / `text-gray` are the theme color; numbered shades such as `gray-200` are Tailwind's defaults.
 
 ## Adding a visited Buddhist site
 
-1. Add the photo as `src/lib/assets/image/vihara/<name>_<city>.webp` (snake_case).
+1. Add the photo as `src/lib/assets/image/vihara/<name>_<city>.webp` (snake_case), portrait 576x704 like the others; the layout shows it at that ratio.
 2. Import it in `src/lib/image-render/index.ts` and add it to `imageRender` (camelCase).
 3. In `src/lib/data/journal/buddhist-site.ts`, add an entry at the top of **both** lists:
     - `siteList`: page content. `time` is a display date.
     - `locationList`: map pin. `date` is `YYYY-MM-DD`, plus `coordinates`.
 
-`id` (kebab-case, ending with the city) must be identical in both lists, and `link` must be `/journal/visited-buddhist-site/<id>`. Each `timeline` entry needs a unique `time`, because it is the `{#each}` key.
+`id` (kebab-case, ending with the city) must be identical in both lists, and `link` must be `/journal/visited-buddhist-site/<id>`.
 
 The detail page, its metadata and prerendering follow from the data. Update `time` for this journal in `journal.ts` only when asked.
 
 ## Adding a journal page
 
-Create `src/routes/journal/<slug>/+page.svelte`, put its text in `src/lib/data/journal/<slug>.ts`, and add it to `journalMenu` in `src/lib/data/journal.ts`, which feeds the journal list, search and metadata.
+Create `src/routes/journal/<slug>/+page.svelte` using `JournalArticle` (page title, back link, text width) `JournalSection` (heading and paragraphs) and, for dated items, `JournalTimeline` from `src/lib/custom-components/`, put its text in `src/lib/data/journal/<slug>.ts`, and add it to `journalMenu` in `src/lib/data/journal.ts`, which feeds the journal list, search and metadata.
 
 `static/sitemap.xml` is maintained by hand and lists only the top-level pages.
 

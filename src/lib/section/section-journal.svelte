@@ -43,13 +43,13 @@
 
 <section
     id="journal"
-    class="h-full min-h-screen w-full px-10 text-white sm:px-20 xl:px-40 2xl:px-80"
+    class={["text-gray w-full px-6", isJournalPage && "min-h-screen"]}
 >
-    <div class="py-40">
+    <div class="mx-auto max-w-[800px] pt-32 md:pt-36">
         <h2
-            class="text-gray mb-10 text-center text-6xl font-semibold"
+            class="mb-10 text-4xl font-semibold sm:text-5xl"
             data-aos="fade-up"
-            data-aos-duration="2000"
+            data-aos-duration="400"
         >
             Journal
         </h2>
@@ -61,11 +61,7 @@
                 placeholder="Search Journal..."
                 disableType={false}
             />
-            <div
-                class="text-gray mt-16 mb-5 ml-2"
-                data-aos="fade-up"
-                data-aos-duration="2000"
-            >
+            <div class="mt-10 mb-5" data-aos="fade-up" data-aos-duration="400">
                 Showing <span class="font-semibold">{journalData.length}</span>
                 journal{journalData.length > 1 ? "s" : ""} in
                 <span class="text-maroon font-semibold">
@@ -74,68 +70,58 @@
             </div>
         {/if}
         <div
-            class="text-gray mt-6 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-8 max-sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] xl:gap-16"
+            class="divide-gray/15 border-gray/15 divide-y border-y"
             data-aos="fade-up"
-            data-aos-duration="2000"
+            data-aos-duration="400"
         >
             {#each journalData as item (item.title)}
                 <a
                     href={item.link}
-                    class="bg-gray shadow-gray flex h-auto flex-col rounded-sm text-white shadow-lg"
+                    class="group flex items-start gap-5 py-6 sm:items-center"
                 >
                     <div
-                        class="bg-lightgray flex h-60 items-center justify-center rounded-t-sm text-8xl text-white"
+                        class="bg-gray flex h-14 w-14 shrink-0 items-center justify-center rounded-sm text-2xl text-white"
                     >
                         {#if item.icon.type === "svg"}
-                            <img
-                                src={item.icon.src}
-                                alt="Icon"
-                                class="mx-auto h-32 w-32"
-                            />
+                            <img src={item.icon.src} alt="" class="h-8 w-8" />
                         {:else}
-                            <span class={item.icon.src}></span>
+                            <span class={item.icon.src} aria-hidden="true"
+                            ></span>
                         {/if}
                     </div>
-                    <div class="flex grow flex-col p-6">
-                        <div class="mb-2">
-                            <div class="text-yellow text-xs">
-                                <span class="fa-regular fa-calendar mr-1"
-                                ></span>
-                                {item.time}
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-semibold">
-                            {item.title}
-                        </h3>
-                        <p class="mt-2 text-sm text-gray-200 md:text-base">
-                            {item.description}
-                        </p>
-                        <div class="text-yellow mt-2 flex grow items-end">
-                            <div
-                                class="transition-all duration-300 hover:translate-x-2.5"
+                    <div
+                        class="flex grow flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
+                    >
+                        <div>
+                            <h3
+                                class="group-hover:text-maroon text-lg font-semibold transition-colors duration-300 sm:text-xl"
                             >
-                                Read More
-                                <span class="fa-regular fa-chevron-right"
-                                ></span>
-                            </div>
+                                {item.title}
+                            </h3>
+                            <p class="text-gray/70 mt-1 text-sm md:text-base">
+                                {item.description}
+                            </p>
                         </div>
+                        <span class="text-gray/70 shrink-0 text-sm">
+                            {item.time}
+                        </span>
                     </div>
+                    <span
+                        class="fa-regular fa-chevron-right text-sm transition-transform duration-300 group-hover:translate-x-1 max-sm:hidden"
+                        aria-hidden="true"
+                    ></span>
                 </a>
             {/each}
         </div>
-        <div
-            class="mt-20 text-center"
-            data-aos="fade-up"
-            data-aos-duration="2000"
-        >
-            {#if !isJournalPage}
+        {#if !isJournalPage}
+            <div class="mt-12" data-aos="fade-up" data-aos-duration="400">
                 <a
                     href="/journal"
-                    class="bg-gray rounded-sm px-8 py-4 text-white transition-all duration-300 hover:brightness-150"
+                    class="bg-gray hover:bg-lightgray inline-block rounded-sm px-6 py-3 text-white transition-colors duration-300"
                 >
                     View All Journals
                 </a>
-            {/if}
-        </div>
+            </div>
+        {/if}
     </div>
 </section>

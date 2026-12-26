@@ -14,91 +14,62 @@
     }
 </script>
 
-<section
-    id="experience"
-    class="h-full min-h-screen w-full px-4 text-white sm:px-20 xl:px-40 2xl:px-80"
->
-    <div class="pt-40">
-        <h2
-            class="text-gray mb-10 text-center text-5xl font-semibold sm:text-7xl"
-            data-aos="fade-up"
-            data-aos-duration="2000"
-        >
-            Experiences
-        </h2>
-        <div
-            class="flex flex-col items-center justify-center gap-8"
-            data-aos="fade-up"
-            data-aos-duration="2000"
-        >
+<section id="experience" class="text-gray w-full px-6">
+    <div
+        class="mx-auto max-w-[1120px] pt-32 md:pt-36"
+        data-aos="fade-up"
+        data-aos-duration="400"
+    >
+        <h2 class="mb-10 text-4xl font-semibold sm:text-5xl">Experiences</h2>
+        <div class="divide-gray/15 border-gray/15 divide-y border-y">
             {#each experience as item (item.id)}
+                {@const isOpen = showMoreBadge.includes(item.id)}
                 <div
-                    class="bg-gray shadow-gray group flex w-full flex-col items-center gap-2 rounded-sm p-6 text-white shadow-lg md:flex-row md:items-start md:gap-6"
+                    class="grid gap-6 py-10 md:grid-cols-[240px_1fr] md:gap-10"
                 >
-                    <div
-                        class="h-24 min-h-24 w-24 min-w-24 duration-300 group-hover:rotate-360"
-                    >
+                    <div class="flex items-center gap-4 md:block">
                         <img
                             src={item.logo}
-                            alt={item.company}
-                            class="rounded-full bg-white"
+                            alt=""
+                            class="h-14 w-14 shrink-0 object-contain md:mb-4"
                         />
-                    </div>
-                    <div class="grow">
-                        <div class="text-center md:text-start">
-                            <div class="text-3xl font-semibold sm:text-4xl">
-                                {item.position}
-                            </div>
-                            <div class="text-xl sm:text-2xl md:mt-1">
-                                {item.company}
-                            </div>
-                            <div class="text-gray-200">
+                        <div>
+                            <div class="font-semibold">{item.company}</div>
+                            <div class="text-gray/70 mt-1 text-sm">
                                 {item.time}
                             </div>
                         </div>
-                        <div class="mt-4 border-t border-white"></div>
-                        <div class="text-sm sm:text-base">
-                            <div class="mt-4 text-gray-200">
-                                {#each item.description as desc, i (i)}
-                                    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                                    {@html parseCustomHTML(desc)}<br />
-                                {/each}
-                            </div>
-                            <div class="mt-6 font-semibold">
-                                <span class="fa-solid fa-code text-yellow mr-1"
-                                ></span>
-                                Technologies
-                            </div>
-                            <div class="mt-2 flex flex-wrap gap-2">
-                                {#if showMoreBadge.includes(item.id)}
-                                    {#each item.techs as tech (tech)}
-                                        <SkillBadge name={tech} />
-                                    {/each}
-                                    <button
-                                        class="bg-maroon hover:bg-maroon/80 flex cursor-pointer items-center rounded-full px-4 py-2 text-xs text-white duration-300 sm:text-sm"
-                                        onclick={() => showMoreBadgeFn(item.id)}
-                                    >
-                                        - Show Less
-                                    </button>
-                                {:else}
-                                    {#each item.techs.slice(0, 4) as tech (tech)}
-                                        <SkillBadge name={tech} />
-                                    {/each}
-                                    {#if item.techs.length > 4}
-                                        <button
-                                            class="text-gray flex cursor-pointer items-center rounded-full bg-white px-4 py-2 text-xs duration-300 hover:bg-white/80 sm:text-sm"
-                                            title={item.techs
-                                                .slice(4)
-                                                .map((t) => t)
-                                                .join(", ")}
-                                            onclick={() =>
-                                                showMoreBadgeFn(item.id)}
-                                        >
-                                            +{item.techs.length - 4} more
-                                        </button>
-                                    {/if}
-                                {/if}
-                            </div>
+                    </div>
+                    <div>
+                        <h3 class="mb-3 text-xl font-semibold sm:text-2xl">
+                            {item.position}
+                        </h3>
+                        <div
+                            class="max-w-[680px] text-sm leading-relaxed sm:text-base"
+                        >
+                            {#each item.description as desc, i (i)}
+                                <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+                                {@html parseCustomHTML(desc, false)}<br />
+                            {/each}
+                        </div>
+                        <div class="mt-6 flex flex-wrap items-center gap-2">
+                            {#each isOpen ? item.techs : item.techs.slice(0, 4) as tech (tech)}
+                                <SkillBadge name={tech} />
+                            {/each}
+                            {#if item.techs.length > 4}
+                                <button
+                                    class="text-gray/70 hover:text-maroon px-1 py-1 text-xs transition-colors duration-300"
+                                    aria-expanded={isOpen}
+                                    title={isOpen
+                                        ? undefined
+                                        : item.techs.slice(4).join(", ")}
+                                    onclick={() => showMoreBadgeFn(item.id)}
+                                >
+                                    {isOpen
+                                        ? "Show less"
+                                        : `+${item.techs.length - 4} more`}
+                                </button>
+                            {/if}
                         </div>
                     </div>
                 </div>

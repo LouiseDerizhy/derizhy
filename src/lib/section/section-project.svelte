@@ -1,12 +1,11 @@
 <script lang="ts">
     import SearchBar from "#lib/custom-components/search-bar.svelte";
-    import SkillBadgeMini from "#lib/custom-components/skill-badge-mini.svelte";
     import SkillBadge from "#lib/custom-components/skill-badge.svelte";
     import { project } from "#lib/data/portfolio/project.js";
     import type { Project } from "#lib/type/data-type.js";
     import { parseCustomHTML, typeCount } from "#lib/utils/index.js";
     import AOS from "aos";
-    import { fade, slide } from "svelte/transition";
+    import { slide } from "svelte/transition";
 
     let search: string = $state("");
     let selectedType: string[] = $state(["All"]);
@@ -22,7 +21,7 @@
         }
 
         if (search.trim().length > 0) {
-            const query = search.toLowerCase();
+            const query = search.trim().toLowerCase();
 
             filtered = filtered.filter((item) => {
                 const inTitle = item.title.toLowerCase().includes(query);
@@ -33,8 +32,13 @@
                 const inType = item.type.some((t) =>
                     t.toLowerCase().includes(query),
                 );
+                const inTech = [item.highlightTech.title, ...item.techs].some(
+                    (t) => t.toLowerCase().includes(query),
+                );
 
-                return inTitle || inSubtitle || inDescription || inType;
+                return (
+                    inTitle || inSubtitle || inDescription || inType || inTech
+                );
             });
         }
 
@@ -65,157 +69,112 @@
 </script>
 
 {#snippet projectCard(item: Project)}
+    {@const isOpen = openDetail.includes(item.id)}
     <div
-        class="bg-gray shadow-gray cursor-pointer rounded-sm p-6 text-white shadow-lg"
-        role="button"
-        tabindex="0"
-        aria-expanded={openDetail.includes(item.id)}
-        onclick={() => openDetailFn(item.id)}
-        onkeydown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                openDetailFn(item.id);
-            }
-        }}
+        class="border-gray/15 hover:border-gray/40 text-gray rounded-sm border bg-white transition-colors duration-300"
     >
-        <div class="flex w-full justify-between">
-            <div class="flex">
-                <div
-                    class="bg-lightgray flex h-12 min-h-12 w-12 min-w-12 items-center justify-center rounded-sm text-xl text-white duration-300 hover:scale-125"
-                >
-                    <span class={item.icon}></span>
-                </div>
-
-                <div class="ml-4">
-                    <div class="text-lg font-semibold">
-                        {item.title}
-                    </div>
-
-                    <div class="text-sm text-gray-200">
-                        {item.subtitle}
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <div class="flex items-center justify-center">
-                    <span
-                        class="fa-regular fa-chevron-down transform transition-transform duration-300"
-                        class:rotate-180={openDetail.includes(item.id)}
-                    ></span>
-                </div>
-            </div>
-        </div>
-
-        <div
-            class="mt-4 flex flex-wrap justify-between gap-2 text-xs sm:text-sm"
+        <button
+            type="button"
+            class="block w-full p-6 text-left"
+            aria-expanded={isOpen}
+            onclick={() => openDetailFn(item.id)}
         >
-            <div class="flex gap-2">
-                <SkillBadgeMini
-                    className={item.highlightTech.logo}
-                    title={item.highlightTech.title}
-                />
-
-                <div
-                    class="text-gray rounded-full bg-white px-4 py-2 hover:bg-white/80"
+            <span class="flex items-start gap-4">
+                <span
+                    class="bg-gray flex h-12 w-12 shrink-0 items-center justify-center rounded-sm text-xl text-white"
                 >
-                    {item.type}
-                </div>
-            </div>
+                    <span class={item.icon} aria-hidden="true"></span>
+                </span>
+                <span class="min-w-0 grow">
+                    <span class="block text-lg leading-snug font-semibold">
+                        {item.title}
+                    </span>
+                    <span class="text-gray/70 mt-0.5 block text-sm">
+                        {item.subtitle}
+                    </span>
+                </span>
+                <span
+                    class="fa-regular fa-chevron-down mt-1 text-sm transition-transform duration-300"
+                    class:rotate-180={isOpen}
+                    aria-hidden="true"
+                ></span>
+            </span>
 
-            <div
-                class="bg-lightgray rounded-full px-4 py-2 hover:brightness-150"
+            <span
+                class="text-gray/70 mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm"
             >
-                {item.time}
-            </div>
-        </div>
+                <span>
+                    <span
+                        class="{item.highlightTech.logo} mr-1"
+                        aria-hidden="true"
+                    ></span>
+                    {item.highlightTech.title}
+                </span>
+                <span>{item.type.join(", ")}</span>
+                <span>{item.time}</span>
+            </span>
 
-        <div class="mt-4 border-t border-white"></div>
-
-        {#if openDetail.includes(item.id)}
-            <div
-                class="overflow-hidden text-sm xl:text-base"
-                transition:slide|local
-            >
-                <div
-                    class="mt-4 text-gray-200"
-                    transition:fade={{ duration: 300 }}
-                >
-                    {#each item.description as desc, i (i)}
-                        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                        {@html parseCustomHTML(desc)}<br />
-                    {/each}
-                </div>
-
-                <div class="mt-6 font-semibold">
-                    <span class="fa-solid fa-link text-yellow mr-1"></span>
-                    Project Resources
-                </div>
-
-                <div class="mt-2 flex flex-wrap gap-2">
-                    {#if item.media.length > 0}
-                        {#each item.media as media (media.title)}
-                            <a
-                                class="text-gray flex items-center rounded-sm bg-white px-4 py-2 text-xs duration-300 hover:bg-white/80 sm:text-sm"
-                                target="_blank"
-                                href={media.url}
-                            >
-                                <span class={media.typeSymbol.src + " mr-2"}
-                                ></span>
-                                {media.title}
-                            </a>
-                        {/each}
-                    {:else}
-                        Documentation is not available due to organization
-                        confidentiality.
-                    {/if}
-                </div>
-
-                <div class="mt-6 font-semibold">
-                    <span class="fa-solid fa-code text-yellow mr-1"></span>
-                    Technologies
-                </div>
-
-                <div
-                    class="mt-2 flex flex-wrap gap-2"
-                    transition:fade={{ duration: 300 }}
-                >
-                    {#each item.techs as tech (tech)}
-                        <SkillBadge name={tech} />
-                    {/each}
-                </div>
-            </div>
-        {:else}
-            <div
-                class="mt-4 flex flex-wrap gap-2"
-                transition:fade={{ duration: 200 }}
-            >
-                {#each item.techs.slice(0, 4) as tech (tech)}
+            <span class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                {#each isOpen ? item.techs : item.techs.slice(0, 4) as tech (tech)}
                     <SkillBadge name={tech} />
                 {/each}
-
-                {#if item.techs.length > 4}
-                    <div
-                        class="text-gray flex cursor-pointer items-center rounded-full bg-white px-4 py-2 text-xs duration-300 hover:bg-white/80 sm:text-sm"
+                {#if !isOpen && item.techs.length > 4}
+                    <span
+                        class="text-gray/70 px-1"
                         title={item.techs.slice(4).join(", ")}
                     >
                         +{item.techs.length - 4} more
-                    </div>
+                    </span>
                 {/if}
+            </span>
+        </button>
+
+        {#if isOpen}
+            <div transition:slide={{ duration: 300 }}>
+                <div
+                    class="border-gray/15 mx-6 border-t py-6 text-sm leading-relaxed xl:text-base"
+                >
+                    {#each item.description as desc, i (i)}
+                        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+                        {@html parseCustomHTML(desc, false)}<br />
+                    {/each}
+
+                    <h3 class="mt-6 mb-3 font-semibold">Project Resources</h3>
+                    {#if item.media.length > 0}
+                        <div class="flex flex-wrap gap-2">
+                            {#each item.media as media (media.title)}
+                                <a
+                                    class="border-gray/20 hover:border-gray rounded-sm border px-4 py-2 text-sm transition-colors duration-300"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    href={media.url}
+                                >
+                                    <span
+                                        class="{media.typeSymbol.src} mr-1"
+                                        aria-hidden="true"
+                                    ></span>
+                                    {media.title}
+                                </a>
+                            {/each}
+                        </div>
+                    {:else}
+                        <p class="text-gray/70">
+                            Documentation is not available due to organization
+                            confidentiality.
+                        </p>
+                    {/if}
+                </div>
             </div>
         {/if}
     </div>
 {/snippet}
 
-<section
-    id="project"
-    class="h-full min-h-screen w-full px-4 text-white sm:px-20 xl:px-40 2xl:px-80"
->
-    <div class="pt-40">
+<section id="project" class="text-gray w-full px-6">
+    <div class="mx-auto max-w-[1120px] pt-32 md:pt-36">
         <h2
-            class="text-gray mb-10 text-center text-5xl font-semibold sm:text-7xl"
+            class="mb-10 text-4xl font-semibold sm:text-5xl"
             data-aos="fade-up"
-            data-aos-duration="2000"
+            data-aos-duration="400"
         >
             Projects
         </h2>
@@ -227,18 +186,14 @@
                 placeholder="Search Projects..."
                 disableType={false}
             />
-            <div
-                class="text-gray mt-6 mb-5 ml-2"
-                data-aos="fade-up"
-                data-aos-duration="2000"
-            >
+            <div class="mt-10 mb-5" data-aos="fade-up" data-aos-duration="400">
                 Showing <span class="font-semibold">{projectData.length}</span>
                 project{projectData.length > 1 ? "s" : ""} in
                 <span class="text-maroon font-semibold">
                     {selectedType.join(", ")}
                 </span>
             </div>
-            <div data-aos="fade-up" data-aos-duration="2000">
+            <div data-aos="fade-up" data-aos-duration="400">
                 <div class="flex flex-col gap-6 md:hidden">
                     {#each projectData as item (item.id)}
                         {@render projectCard(item)}

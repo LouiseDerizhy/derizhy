@@ -9,6 +9,6 @@
 
 <SectionHome />
 
-<div class="bg-[url('#lib/assets/svg/background.svg')] bg-repeat pb-40">
+<div class="pb-40">
     <SectionJournal />
 </div>

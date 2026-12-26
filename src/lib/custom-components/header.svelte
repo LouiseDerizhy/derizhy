@@ -68,18 +68,20 @@
 </script>
 
 <header
-    class="bg-gray fixed z-30 flex h-28 w-full items-center justify-between px-10 py-2 text-white md:px-20 xl:px-40 2xl:px-60"
+    class="bg-gray fixed z-30 flex h-18 w-full items-center justify-between px-6 text-white md:px-20 xl:px-40 2xl:px-60"
 >
     <!-- LOGO -->
     <div class="w-full">
-        <a href="/" class="flex items-center gap-4">
-            <img class="h-24" src={logo} alt="logo" />
-            <h1 class="text-4xl font-semibold">Louise Derizhy</h1>
+        <a href="/" class="flex items-center gap-3">
+            <img class="h-14" src={logo} alt="logo" />
+            <h1 class="text-xl font-semibold whitespace-nowrap sm:text-2xl">
+                Louise Derizhy
+            </h1>
         </a>
     </div>
 
     <!-- DESKTOP NAV -->
-    <nav class="hidden justify-self-end text-xl font-semibold lg:block">
+    <nav class="hidden justify-self-end text-base font-medium lg:block">
         <ul class="flex justify-end gap-6 xl:gap-10">
             {#each menuForNav as item (item.title)}
                 <li class="relative" data-dropdown>
@@ -131,7 +133,7 @@
     <!-- MOBILE BUTTON -->
     <div class="flex w-6/12 justify-end lg:hidden">
         <button
-            class=" text-3xl transition hover:scale-150 hover:duration-300"
+            class="text-2xl transition hover:scale-110 hover:duration-300"
             type="button"
             aria-label="Open navigation menu"
             onclick={toggleDrawer}

@@ -53,49 +53,48 @@
 </script>
 
 <div
-    class="shadow-gray bg-gray relative rounded-sm p-6 shadow-lg sm:p-10 md:p-12"
+    class="text-gray"
     data-aos={enableDataAos ? "fade-up" : ""}
-    data-aos-duration={enableDataAos ? 2000 : 0}
+    data-aos-duration={enableDataAos ? 400 : 0}
 >
-    <div class="relative flex items-center justify-center">
+    <div class="relative">
         <span
-            class="fa-solid fa-magnifying-glass text-gray absolute top-1/2 left-5 -translate-y-1/2 text-lg sm:left-6 sm:text-xl md:left-7"
+            class="fa-regular fa-magnifying-glass absolute top-1/2 left-4 -translate-y-1/2"
+            aria-hidden="true"
         ></span>
         <input
             type="text"
             {placeholder}
+            aria-label={placeholder}
             bind:value={search}
-            class="text-gray w-full rounded-sm bg-white py-3 pr-12 pl-12 text-sm focus:outline-none sm:py-4 sm:pr-14 sm:pl-16 sm:text-base md:py-5"
+            class="border-gray/20 focus:border-gray placeholder:text-gray/70 w-full rounded-sm border bg-white py-3 pr-12 pl-12 text-base transition-colors duration-300 focus:outline-none"
         />
-        <button
-            class="text-gray absolute top-1/2 right-5 -translate-y-1/2 text-lg active:scale-125 sm:right-6 sm:text-xl md:right-7"
-            onclick={() => (search = "")}
-            aria-label="Clear search"
-            title="Clear search"
-        >
-            <span class="fa-solid fa-xmark" aria-hidden="true"></span>
-        </button>
+        {#if search}
+            <button
+                class="absolute top-1/2 right-1 flex h-10 w-10 -translate-y-1/2 items-center justify-center"
+                onclick={() => (search = "")}
+                aria-label="Clear search"
+                title="Clear search"
+            >
+                <span class="fa-solid fa-xmark" aria-hidden="true"></span>
+            </button>
+        {/if}
     </div>
 
     {#if !disableType && selectedType}
-        <div
-            class="mt-4 flex flex-wrap justify-center gap-2 sm:mt-6 sm:justify-start sm:gap-3 md:gap-4"
-        >
-            {#each types as item (item)}
+        <div class="mt-4 flex flex-wrap gap-2">
+            {#each types as item (item.type)}
                 <button
-                    class={`text-gray flex gap-2 rounded-full px-3 py-1.5 text-xs leading-6 duration-300 sm:px-4 sm:py-2 sm:text-sm ${
+                    class={`flex gap-2 rounded-full border px-4 py-1.5 text-sm transition-colors duration-300 ${
                         selectedType.includes(item.type)
-                            ? "bg-yellow outline-yellow hover:bg-yellow/80 outline-1 outline-offset-4"
-                            : "bg-white hover:bg-white/80"
+                            ? "bg-yellow border-yellow"
+                            : "border-gray/20 hover:border-gray"
                     }`}
+                    aria-pressed={selectedType.includes(item.type)}
                     onclick={() => toggleType(item.type)}
                 >
                     {item.type}
-                    <span
-                        class="bg-maroon flex h-6 w-6 items-center justify-center rounded-full text-white"
-                    >
-                        {item.count}
-                    </span>
+                    <span class="text-gray/70">{item.count}</span>
                 </button>
             {/each}
         </div>

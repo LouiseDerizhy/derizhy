@@ -7,7 +7,7 @@
     id="home"
     class="bg-gray flex h-full min-h-screen w-full flex-col items-center justify-center px-10 pt-32 pb-20 text-white"
 >
-    <div class="text-center" data-aos="fade-up" data-aos-duration="2000">
+    <div class="text-center" data-aos="fade-up" data-aos-duration="400">
         <h2 class="mb-10 text-4xl font-semibold tracking-wide sm:text-5xl">
             Hi! I am <span class="text-yellow underline">Louise Derizhy</span>
         </h2>
