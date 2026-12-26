@@ -31,11 +31,29 @@ Content lives in typed data files; Svelte files only render it. Most updates tou
 - Import with the `#lib/` alias (not `$lib`) and an explicit extension: `#lib/utils/index.js` for a `.ts` file, `.svelte` for components.
 - SvelteKit config is in `vite.config.ts`; there is no `svelte.config.js`.
 - Use Svelte 5 runes in new code. `map.svelte` still uses legacy syntax (`export let`); don't mix the two in one file.
-- Theme colors are defined in `@theme` in `src/app.css`: `gray`, `lightgray`, `green`, `maroon`, `yellow`, `navy`. `bg-gray` is a custom color; `gray-200` etc. are Tailwind's.
 - Font Awesome is self-hosted, and only icons declared in `src/app.css` render. For a new icon, add its `.fa-name::before` rule there.
 - Long text is an array of paragraphs rendered by `parseCustomHTML`, which supports only `**bold**` and lines starting with `- `. Its output goes into `{@html}`, so never pass it untrusted input.
 - Lists are ordered newest first. Display dates look like `20th December 2026`.
 - Site content is in English, in Louise's first-person voice. Don't invent facts, dates or stories; ask for them.
+
+## UI style
+
+Louise prefers a **modern minimalist** UI: generous whitespace, few borders and shadows, clear type hierarchy, short and subtle motion. Keep the theme colors; don't replace them or add new accent colors.
+
+Colors are defined in `@theme` in `src/app.css`:
+
+| Color       | Hex       | Use                                                                                                  |
+| ----------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| white       | `#ffffff` | Page background; text on `gray`                                                                      |
+| `gray`      | `#2b303b` | Primary: text on white, and dark surfaces (header, footer, cards, buttons)                           |
+| `lightgray` | `#373d49` | Secondary dark surface next to `gray` (card media area, mobile drawer)                               |
+| `yellow`    | `#f8e9a1` | Main accent: text and links on `gray`; on white only as a fill (badge, active filter)                |
+| `maroon`    | `#c32148` | Small emphasis: inline links and highlights on white, count badges, tech chips, hover in dark drawer |
+| `green`     | `#5cecc6` | Defined but not used by any class                                                                    |
+| `navy`      | `#0d192b` | Defined but not used by any class                                                                    |
+
+- Contrast: never put `yellow` or `green` text on white (below 1.5:1), or `maroon` text on `gray` (2.3:1). Text on a `yellow` fill is `gray`.
+- `bg-gray` / `text-gray` are the theme color; numbered shades such as `gray-200` are Tailwind's defaults.
 
 ## Adding a visited Buddhist site
 
