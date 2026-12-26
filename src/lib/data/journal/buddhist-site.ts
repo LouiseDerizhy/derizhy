@@ -31,7 +31,7 @@ export const siteList: BuddhistSite[] = [
             "On 20th December 2026, I was invited to give a Dhamma sharing session at **Vihara Dharma Cakra Buddhist Centre (DCBC)** in Medan.",
             "I left early in the morning, but somehow managed to get a little lost along the way. When I was getting closer to the vihara, I noticed a small gateway leading to the Deli River with a sign that read '**Gerbang Fangshen DCBC**'. It was an unexpected little landmark that caught my attention.",
             "DCBC is a three-story building, with each floor serving a different purpose. The first floor has a small altar room, along with a living area and kitchen. The second floor is used for Buddhist Sunday School (SMB), while the third floor houses the main baktisala.",
-            "The vihara is also home to **Y.M. Bhikkhu Pannasami, Mahathera**, who resides there. In addition, DCBC has its own Buddhist youth organization called **`Persaudaraan Muda-Mudi Vihara Dharma Cakra Buddhist Centre (PMVDCBC)**.",
+            "The vihara is also home to **Y.M. Bhikkhu Pannasami, Mahathera**, who resides there. In addition, DCBC has its own Buddhist youth organization called **Persaudaraan Muda-Mudi Vihara Dharma Cakra Buddhist Centre (PMVDCBC)**.",
             "It was a nice opportunity to visit another Buddhist community in Medan, meet its members, and share some Dhamma together.",
         ],
         timeline: [

@@ -30,7 +30,7 @@
         "postcss": "^8.5.31",
         "prettier": "^3.9.10",
         "prettier-plugin-svelte": "^3.5.2",
-        "prettier-plugin-tailwindcss": "^0.6.14",
+        "prettier-plugin-tailwindcss": "^0.8.1",
         "svelte": "^5.57.2",
         "svelte-check": "^4.7.7",
         "tailwindcss": "^4.3.3",

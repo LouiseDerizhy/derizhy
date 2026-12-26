@@ -215,12 +215,20 @@
         content: "\f08c";
     }
 
+    .fa-location-crosshairs::before {
+        content: "\f601";
+    }
+
     .fa-location-dot::before {
         content: "\f3c5";
     }
 
     .fa-magnifying-glass::before {
         content: "\f002";
+    }
+
+    .fa-map-location-dot::before {
+        content: "\f5a0";
     }
 
     .fa-node-js::before {

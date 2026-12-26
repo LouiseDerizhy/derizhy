@@ -1,5 +1,6 @@
 {
     "tabWidth": 4,
+    "endOfLine": "auto",
     "plugins": [
         "prettier-plugin-svelte",
         "prettier-plugin-tailwindcss"
