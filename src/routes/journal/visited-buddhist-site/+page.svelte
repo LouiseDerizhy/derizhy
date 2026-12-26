@@ -36,7 +36,7 @@
         paragraphs={buddhisSiteIntro.paragraph}
     />
     <JournalSection title="Interactive Map">
-        <p class="mb-4 max-w-[680px] leading-relaxed">
+        <p class="mb-4 leading-relaxed">
             For better experience, I've visualized my journey into an
             interactive map. Click a pin for more information about the site, or
             a number to zoom in on sites that are close together.

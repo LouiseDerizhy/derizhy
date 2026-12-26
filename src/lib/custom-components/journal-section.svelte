@@ -19,7 +19,7 @@
     </h3>
     {@render children?.()}
     {#each paragraphs as p, i (i)}
-        <p class="mb-4 max-w-[680px] leading-relaxed last:mb-0">
+        <p class="mb-4 leading-relaxed last:mb-0">
             <!-- eslint-disable-next-line svelte/no-at-html-tags -->
             {@html parseCustomHTML(p, false)}
         </p>
