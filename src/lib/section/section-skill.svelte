@@ -14,7 +14,7 @@
 
 <section id="skill" class="text-gray w-full px-6">
     <div
-        class="mx-auto max-w-[1120px] pt-32 md:pt-36"
+        class="mx-auto max-w-280 pt-32 md:pt-36"
         data-aos="fade-up"
         data-aos-duration="400"
     >

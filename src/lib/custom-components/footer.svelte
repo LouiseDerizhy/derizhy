@@ -4,7 +4,7 @@
 </script>
 
 <footer id="footer" class="bg-gray relative z-20 px-6 text-white select-none">
-    <div class="mx-auto max-w-[1120px] pt-16 pb-8">
+    <div class="mx-auto max-w-280 pt-16 pb-8">
         <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {#each footerData.sections as section (section.title)}
                 <div>

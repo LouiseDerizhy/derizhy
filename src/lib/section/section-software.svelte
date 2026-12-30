@@ -6,7 +6,7 @@
 
 <section id="software" class="text-gray min-h-screen w-full px-6">
     <div
-        class="mx-auto max-w-[800px] pt-32 md:pt-36"
+        class="mx-auto max-w-200 pt-32 md:pt-36"
         data-aos="fade-up"
         data-aos-duration="400"
     >

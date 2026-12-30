@@ -7,7 +7,7 @@ export const software: Software[] = [
         title: "PDF Manager",
         subtitle: "Split, merge, compress and read PDF files",
         icon: "fa-solid fa-file-pdf",
-        version: "0.2.1",
+        version: "0.3.0",
         platforms: ["Windows", "Android"],
         summary:
             "An offline app for working with PDF files. Nothing leaves your device, and your originals are never modified: every result is a new file, and you see a preview of the plan before anything is written.",
@@ -15,20 +15,20 @@ export const software: Software[] = [
             {
                 label: "Windows (.exe)",
                 icon: "fa-brands fa-windows",
-                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.2.1/PDF-Manager_0.2.1_x64-setup.exe",
+                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.0/PDF-Manager_0.3.0_x64-setup.exe",
                 size: "5.5 MB",
             },
             {
                 label: "Windows (.msi)",
                 icon: "fa-brands fa-windows",
-                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.2.1/PDF-Manager_0.2.1_x64.msi",
+                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.0/PDF-Manager_0.3.0_x64.msi",
                 size: "7 MB",
             },
             {
                 label: "Android (.apk)",
                 icon: "fa-brands fa-android",
-                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.2.1/PDF-Manager_0.2.1_android-arm64.apk",
-                size: "14 MB",
+                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.0/PDF-Manager_0.3.0_android-arm64.apk",
+                size: "13.6 MB",
             },
         ],
         github: "https://github.com/LouiseDerizhy/pdf-manager",
@@ -60,7 +60,7 @@ export const software: Software[] = [
         title: "Password Storage",
         subtitle: "A fully offline password vault for Android",
         icon: "fa-solid fa-vault",
-        version: "0.1.5",
+        version: "0.1.6",
         platforms: ["Android 8.0+"],
         summary:
             "One user, one device, no network, no cloud, no sync. Credentials are stored per service, encrypted at rest, and unlocked by an 8-digit PIN or biometrics.",
@@ -68,8 +68,8 @@ export const software: Software[] = [
             {
                 label: "Android (.apk)",
                 icon: "fa-brands fa-android",
-                link: "https://github.com/LouiseDerizhy/password-storage/releases/download/v0.1.5/password-storage.apk",
-                size: "11 MB",
+                link: "https://github.com/LouiseDerizhy/password-storage/releases/download/v0.1.6/password-storage.apk",
+                size: "11.3 MB",
             },
         ],
         github: "https://github.com/LouiseDerizhy/password-storage",

@@ -340,6 +340,10 @@ export const siteList: BuddhistSite[] = [
         ],
         timeline: [
             {
+                time: "24th-27th December 2026",
+                event: "Bina Widya 2026",
+            },
+            {
                 time: "24th May 2026",
                 event: "2026 Dhammadesana Competition",
             },

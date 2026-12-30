@@ -170,7 +170,7 @@
 {/snippet}
 
 <section id="project" class="text-gray w-full px-6">
-    <div class="mx-auto max-w-[1120px] pt-32 md:pt-36">
+    <div class="mx-auto max-w-280 pt-32 md:pt-36">
         <h2
             class="mb-10 text-4xl font-semibold sm:text-5xl"
             data-aos="fade-up"

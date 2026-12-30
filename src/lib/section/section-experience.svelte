@@ -16,7 +16,7 @@
 
 <section id="experience" class="text-gray w-full px-6">
     <div
-        class="mx-auto max-w-[1120px] pt-32 md:pt-36"
+        class="mx-auto max-w-280 pt-32 md:pt-36"
         data-aos="fade-up"
         data-aos-duration="400"
     >
@@ -45,7 +45,7 @@
                             {item.position}
                         </h3>
                         <div
-                            class="max-w-[680px] text-sm leading-relaxed sm:text-base"
+                            class="max-w-170 text-sm leading-relaxed sm:text-base"
                         >
                             {#each item.description as desc, i (i)}
                                 <!-- eslint-disable-next-line svelte/no-at-html-tags -->
