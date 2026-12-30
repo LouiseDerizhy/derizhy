@@ -68,7 +68,7 @@ export const software: Software[] = [
             {
                 label: "Android (.apk)",
                 icon: "fa-brands fa-android",
-                link: "https://github.com/LouiseDerizhy/password-storage/releases/download/v0.1.6/password-storage.apk",
+                link: "https://github.com/LouiseDerizhy/password-storage/releases/download/v0.1.6/password-storage-0.1.6.apk",
                 size: "11.3 MB",
             },
         ],
