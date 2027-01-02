@@ -7,7 +7,7 @@ export const software: Software[] = [
         title: "PDF Manager",
         subtitle: "Split, merge, compress and read PDF files",
         icon: "fa-solid fa-file-pdf",
-        version: "0.3.1",
+        version: "0.3.2",
         platforms: ["Windows", "Android"],
         summary:
             "An offline app for working with PDF files. Nothing leaves your device, and your originals are never modified: every result is a new file, and you see a preview of the plan before anything is written.",
@@ -15,19 +15,19 @@ export const software: Software[] = [
             {
                 label: "Windows (.exe)",
                 icon: "fa-brands fa-windows",
-                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.1/PDF-Manager_0.3.1_x64-setup.exe",
+                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.2/PDF-Manager_0.3.2_x64-setup.exe",
                 size: "5.5 MB",
             },
             {
                 label: "Windows (.msi)",
                 icon: "fa-brands fa-windows",
-                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.1/PDF-Manager_0.3.1_x64.msi",
+                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.2/PDF-Manager_0.3.2_x64.msi",
                 size: "7 MB",
             },
             {
                 label: "Android (.apk)",
                 icon: "fa-brands fa-android",
-                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.1/PDF-Manager_0.3.1_android-arm64.apk",
+                link: "https://github.com/LouiseDerizhy/pdf-manager/releases/download/v0.3.2/PDF-Manager_0.3.2_android-arm64.apk",
                 size: "13.6 MB",
             },
         ],
@@ -60,7 +60,7 @@ export const software: Software[] = [
         title: "Password Storage",
         subtitle: "A fully offline password vault for Android",
         icon: "fa-solid fa-vault",
-        version: "0.1.7",
+        version: "0.1.9",
         platforms: ["Android 8.0+"],
         summary:
             "One user, one device, no network, no cloud, no sync. Credentials are stored per service, encrypted at rest, and unlocked by an 8-digit PIN or biometrics.",
@@ -68,7 +68,7 @@ export const software: Software[] = [
             {
                 label: "Android (.apk)",
                 icon: "fa-brands fa-android",
-                link: "https://github.com/LouiseDerizhy/password-storage/releases/download/v0.1.7/password-storage-0.1.7.apk",
+                link: "https://github.com/LouiseDerizhy/password-storage/releases/download/v0.1.9/password-storage-0.1.9.apk",
                 size: "11.3 MB",
             },
         ],
@@ -102,5 +102,52 @@ export const software: Software[] = [
             },
         ],
         techs: ["Kotlin", "Jetpack Compose", "Room", "SQLCipher", "Argon2"],
+    },
+    {
+        id: "video-downloader",
+        title: "Video Downloader",
+        subtitle: "Find and download the videos behind a link",
+        icon: "fa-solid fa-download",
+        version: "1.0.10",
+        platforms: ["Android"],
+        summary:
+            "Paste a link, see the videos found with thumbnails and details, and download the ones you choose. Everything runs on your phone, with no account, app server or analytics, and nothing is downloaded until you tap Download.",
+        downloads: [
+            {
+                label: "Android (.apk)",
+                icon: "fa-brands fa-android",
+                link: "https://github.com/LouiseDerizhy/video-downloader/releases/download/v1.0.10/video-downloader-1.0.10-arm64-v8a.apk",
+                size: "62 MB",
+            },
+            {
+                label: "Android 32-bit (.apk)",
+                icon: "fa-brands fa-android",
+                link: "https://github.com/LouiseDerizhy/video-downloader/releases/download/v1.0.10/video-downloader-1.0.10-armeabi-v7a.apk",
+                size: "55.6 MB",
+            },
+        ],
+        github: "https://github.com/LouiseDerizhy/video-downloader",
+        details: [
+            {
+                title: "Features",
+                points: [
+                    "**Find** videos from a link. If the link alone is not enough, the app opens the page, presses play and picks up the video addresses, or you can play the video yourself.",
+                    "**Preview** each result before downloading: thumbnail, duration, title, size, resolution, type and website.",
+                    '**Merge** video and audio into one MP4 when a site serves them separately, with a clear "No sound" label on videos that have no audio.',
+                    "**Download** in a queue that keeps running while you use other screens. Existing files are never overwritten.",
+                    "Available in English and Bahasa Indonesia, with light and dark themes.",
+                ],
+            },
+            {
+                title: "Good to Know",
+                points: [
+                    "The app is not from the Play Store, so Android asks you to allow installing unknown apps and may show a warning the first time.",
+                    "It needs Android 7.0 or newer. Most phones use the 64-bit (arm64) file. Videos are saved to Movies/Video Downloader.",
+                    "DRM-protected videos cannot be downloaded, and sites that require a login or an anti-bot check may fail.",
+                    "The first search after installing is slower, and downloads stop if you remove the app from the recent apps list.",
+                ],
+            },
+        ],
+        techs: ["Kotlin", "Jetpack Compose", "Material 3", "yt-dlp", "FFmpeg"],
     },
 ];

@@ -101,6 +101,10 @@
         content: "\f1c0";
     }
 
+    .fa-download::before {
+        content: "\f019";
+    }
+
     .fa-envelope::before {
         content: "\f0e0";
     }
